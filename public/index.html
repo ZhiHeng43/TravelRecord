@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>旅行照片回忆工具</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- 导航栏 -->
+        <nav class="navbar">
+            <div class="nav-tabs">
+                <button class="nav-tab active" data-view="upload">上传</button>
+                <button class="nav-tab" data-view="timeline">时间轴</button>
+                <button class="nav-tab" data-view="details">详情</button>
+            </div>
+        </nav>
+
+        <!-- 上传视图 -->
+        <div id="upload-view" class="view active">
+            <div class="upload-area">
+                <div class="upload-content">
+                    <div class="upload-icon">
+                        <svg width="60" height="60" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                            <polyline points="17 8 12 3 7 8"></polyline>
+                            <line x1="12" y1="3" x2="12" y2="15"></line>
+                        </svg>
+                    </div>
+                    <h2>拖拽照片到这里或点击上传</h2>
+                    <p>支持 JPG 和 PNG 格式</p>
+                    <input type="file" id="file-input" accept="image/jpeg,image/png" multiple>
+                </div>
+                <div class="upload-progress" id="upload-progress" style="display: none;">
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="progress-fill"></div>
+                    </div>
+                    <p id="progress-text">上传中...</p>
+                </div>
+            </div>
+            <div class="upload-status" id="upload-status">
+                <h3>上传状态</h3>
+                <div id="status-list"></div>
+            </div>
+        </div>
+
+        <!-- 时间轴视图 -->
+        <div id="timeline-view" class="view">
+            <div class="timeline-header">
+                <h2>所有照片</h2>
+                <div class="filter-container">
+                    <label for="location-filter">按地点筛选:</label>
+                    <select id="location-filter">
+                        <option value="">所有地点</option>
+                    </select>
+                </div>
+            </div>
+            <div class="photo-grid" id="photo-grid"></div>
+        </div>
+
+        <!-- 详情视图 -->
+        <div id="details-view" class="view">
+            <div class="photo-container">
+                <img id="detail-image" src="" alt="照片详情">
+            </div>
+            <div class="photo-info">
+                <h2 id="photo-title"></h2>
+                <div class="ai-analysis">
+                    <h3>AI 分析结果</h3>
+                    <div class="analysis-section">
+                        <h4>人物关系与情绪</h4>
+                        <p id="people-analysis"></p>
+                        <button class="edit-btn" id="edit-people">编辑</button>
+                    </div>
+                    <div class="analysis-section">
+                        <h4>景物描述</h4>
+                        <p id="scene-analysis"></p>
+                        <button class="edit-btn" id="edit-scene">编辑</button>
+                    </div>
+                    <div class="analysis-section">
+                        <h4>地点历史文化</h4>
+                        <p id="history-analysis"></p>
+                        <button class="edit-btn" id="edit-history">编辑</button>
+                    </div>
+                </div>
+                <div class="user-notes">
+                    <h3>用户备注</h3>
+                    <textarea id="user-notes" placeholder="添加您的个人备注..."></textarea>
+                    <button class="save-btn" id="save-notes">保存</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
